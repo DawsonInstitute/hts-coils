@@ -287,6 +287,6 @@ if __name__ == "__main__":
     
     # Generate analysis plots
     fig = plot_ac_loss_analysis()
-    fig.savefig('/home/echo_/Code/asciimath/hts-coils/artifacts/ac_loss_analysis.png', 
+    fig.savefig('artifacts/ac_loss_analysis.png', 
                 dpi=300, bbox_inches='tight')
     print(f"\nAC loss analysis plot saved to artifacts/ac_loss_analysis.png")

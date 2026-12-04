@@ -266,7 +266,7 @@ def main():
     log_message("Starting MyBinder deployment test...")
     
     # Change to the correct directory
-    os.chdir("~/Code/asciimath/hts-coils")
+    os.chdir(Path(__file__).resolve().parents[2])
     
     # Run deployment tests
     report = create_deployment_report()

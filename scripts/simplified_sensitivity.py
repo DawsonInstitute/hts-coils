@@ -147,7 +147,7 @@ def sensitivity_analysis():
         ax4.set_title('Design Feasibility')
         
         plt.tight_layout()
-        fig.savefig('/home/echo_/Code/asciimath/hts-coils/artifacts/simplified_sensitivity_analysis.png', 
+        fig.savefig('artifacts/simplified_sensitivity_analysis.png', 
                     dpi=300, bbox_inches='tight')
         print(f"\nSensitivity analysis plot saved to artifacts/simplified_sensitivity_analysis.png")
         

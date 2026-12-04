@@ -204,6 +204,6 @@ if __name__ == "__main__":
     
     # Generate stress mitigation plot
     fig = plot_stress_mitigation_strategies()
-    fig.savefig('/home/echo_/Code/asciimath/hts-coils/artifacts/stress_mitigation_analysis.png', 
+    fig.savefig('artifacts/stress_mitigation_analysis.png', 
                 dpi=300, bbox_inches='tight')
     print("\nStress mitigation plot saved to artifacts/stress_mitigation_analysis.png")

@@ -401,6 +401,6 @@ if __name__ == "__main__":
     
     # Generate plots
     fig = plot_sensitivity_analysis(analysis)
-    fig.savefig('/home/echo_/Code/asciimath/hts-coils/artifacts/sensitivity_analysis.png', 
+    fig.savefig('artifacts/sensitivity_analysis.png', 
                 dpi=300, bbox_inches='tight')
     print(f"\nSensitivity analysis plot saved to artifacts/sensitivity_analysis.png")
