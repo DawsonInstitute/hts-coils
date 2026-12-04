@@ -138,7 +138,7 @@ RUN pip install numpy scipy matplotlib jupyter ...
 
 # MyBinder image (updated frequently)  
 FROM ghcr.io/dawsoninstitute/hts-coils-base:latest
-COPY . /home/jovyan/hts-coils
+COPY . <home>/hts-coils
 RUN pip install -e .
 ```
 
@@ -220,10 +220,10 @@ conda install cuda-cudart cuda-version=12
 docker pull dolfinx/dolfinx:stable
 
 # Run an interactive FEniCSx environment with your code mounted
-docker run -ti -v $(pwd):/home/fenics/shared dolfinx/dolfinx:stable
+docker run -ti -v $(pwd):<home>/shared dolfinx/dolfinx:stable
 
 # Inside the container, navigate to your code and run:
-# cd /home/fenics/shared
+# cd <home>/shared
 # python -m src.warp.fenics_plasma
 # Or start a Jupyter notebook server:
 # jupyter notebook --ip=0.0.0.0 --no-browser --allow-root
