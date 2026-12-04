@@ -12,18 +12,18 @@
 
 ## Project Overview
 
-This repository provides a comprehensive optimization framework for high-temperature superconducting (HTS) coils using rare-earth barium copper oxide (REBCO) superconductors. The framework addresses critical challenges in fusion energy and antimatter research by enabling systematic design optimization under coupled electromagnetic, thermal, and mechanical constraints.
+This repository provides a comprehensive optimization framework for high-temperature superconducting (HTS) coils using rare-earth barium copper oxide (REBCO) superconductors. The framework is aimed at HTS magnet questions relevant to fusion and antimatter research by enabling systematic design optimization under coupled electromagnetic, thermal, and mechanical constraints.
 
 **Note**: This repository integrates with the separate [warp-bubble-optimizer](https://github.com/DawsonInstitute/warp-bubble-optimizer) repository for advanced warp field calculations. The warp-bubble-optimizer repository (transferred to DawsonInstitute organization) is available as a standalone workspace folder for cross-repository development.
 
 ### Key Features
 
-- **REBCO Paper Reproduction**: Reproduction of results from *"High-Temperature Superconducting REBCO Coil Optimization for Fusion and Antimatter Applications"* with validation against paper benchmarks (see `papers/rebco_hts_coil_optimization_fusion_antimatter.tex`)
+- **REBCO Paper Reproduction**: Reproduction of results from *"High-Temperature Superconducting REBCO Coil Optimization for Fusion and Antimatter Applications"* with comparisons against the paper's benchmarks (see `papers/rebco_hts_coil_optimization_fusion_antimatter.tex`)
 - **HTS Plasma Confinement Analysis**: Computational framework for high-beta plasma confinement using HTS magnets (see `papers/warp/hts_plasma_confinement.tex`)
 - **Lentz Soliton Validation Framework**: Validation methodology for Lentz soliton formation in high-beta plasma (see `papers/warp/soliton_validation.tex`)
 - **Interactive Educational Notebooks**: 9 Jupyter notebooks covering theory, implementation, and validation (MyBinder ready)
 - **Validation Framework**: 24 benchmark validations with specified tolerances for computational reproducibility
-- **Realistic REBCO Modeling**: Kim model implementation with validated critical current density J_c(T,B) relationships
+- **Realistic REBCO Modeling**: Kim-model implementation of the critical current density J_c(T,B) relationship
 - **Electromagnetic Analysis**: Discretized Biot-Savart field calculations with <10⁻¹⁴ numerical error
 - **Mechanical Analysis**: Maxwell stress tensor computation with hoop stress validation and reinforcement strategies
 - **Multi-Backend FEA Support**: Unified interface for COMSOL Multiphysics (commercial) and FEniCSx (open-source) solvers with <0.1% cross-validation error
@@ -331,67 +331,25 @@ make gates      # Execute feasibility gates
 make test       # Run pytest suite
 ```
 
-## Results Highlights
+## Results Status
 
-The optimization framework shows:
+The correction notice at the top of this README applies throughout. The headline numbers that earlier versions listed here (2.1 T, 146 A/mm², 28 MPa reinforced stress, 70 K thermal margin, 344.6 MPa hoop stress, COMSOL–FEniCSx agreement, and the Monte Carlo feasibility rate) came from earlier model versions. Some are superseded, and the stress figures conflict with the corrected design. Do not cite them.
 
-- **2.1T Magnetic Field**: Realistic REBCO configuration (N=400, I=1171A, R=0.2m)
-- **0.01% Field Ripple**: Helmholtz geometry with optimized turn distribution
-- **146 A/mm² Current Density**: Operating at 50% critical current for thermal safety
-- **28 MPa Reinforced Stress**: Below 35 MPa delamination threshold with steel bobbin support
-- **70K Thermal Margin**: Stable operation with practical 150W cryocooler systems
-- **Cost**: earlier estimates (e.g. "60% reduction vs NbTi") predate the winding-pack correction and are not currently supported
+The current winding-pack results, as stated in the correction notice, are 3.95 T for the reference current and turn count, and 6.43 T for the best design found so far that passes the code's gate checks. Regenerate the numbers with:
 
-### Validation Results
+```bash
+python scripts/rederive_high_field_numbers.py   # writes results/high_field_rederived.json
+```
 
-- **Validation Results**: <10⁻¹⁴ error vs analytical solutions, 0.000% difference between COMSOL and FEniCSx solvers
-- **Stress Analysis**: 344.6 MPa hoop stress (exceeds 35 MPa REBCO limit, validates reinforcement need)
-- **Monte Carlo Feasibility**: 0.2% under manufacturing tolerances
-- **Performance**: COMSOL (2.3 min) vs FEniCSx (0.8 min) for stress analysis
-- **Thermal Modeling**: ±15% uncertainty from property variations
-- Thermal modeling: ±15% uncertainty from property variations
+Cost comparisons in earlier text (for example a "60% reduction vs NbTi") are not supported by the current models.
 
 ## Warp Soliton Research
 
-This repository now includes comprehensive integration of Lentz hyperfast solitons research, building on HTS coil optimizations and **successfully integrating energy optimization achievements from the warp-bubble-optimizer repository**. The research explores the theoretical foundations of Alcubierre-type spacetime metrics and their potential realization through advanced electromagnetic field configurations.
+This part is exploratory. The repo contains plasma and soliton modelling code in `src/warp/` and research notes on Lentz soliton and Van den Broeck metric questions. This is theory and simulation work. Nothing here shows that a warp field can be produced.
 
-### Research Scope
+The energy-reduction figure (about 40%) quoted in earlier text comes from the separate [warp-bubble-optimizer](https://github.com/DawsonInstitute/warp-bubble-optimizer) repository. It is a model output measured against that model's own baseline, not a validated result.
 
-Our warp soliton research investigates:
-- **Plasma Confinement**: High-precision magnetic field requirements for exotic plasma states
-- **Field Enhancement**: Scaling HTS coil designs beyond ~6.4 T for soliton applications  
-- **Hyperfast Dynamics**: Integration of relativistic plasma physics with superconducting field control
-- **Energy Optimization**: Successfully integrated ~40% energy reduction algorithms from warp-bubble-optimizer
-- **Experimental Pathways**: Feasibility studies for laboratory-scale warp field demonstrations
-
-### ✅ Optimization Integration Complete
-
-The soliton research **successfully integrates** validated optimization algorithms from `warp-bubble-optimizer`:
-- **Energy Minimization**: `optimize_energy()` algorithms achieving ~40% reduction in positive energy density
-- **Envelope Fitting**: `target_soliton_envelope()` and `compute_envelope_error()` utilities for field optimization  
-- **Power Management**: Temporal smearing analysis (30s phases) and discharge efficiency integration
-- **Field Synthesis**: `plasma_density()` coupling with electromagnetic field generation
-- **Control Systems**: Mission timeline framework, safety protocols, and UQ validation pipeline
-- **Performance Validated**: Integration tests confirm 40% efficiency improvement, >0.1ms stability requirements met
-- **Graceful Fallbacks**: Robust operation with comprehensive diagnostics and status reporting
-
-*Note: Incorporates energy optimizations from warp-bubble-optimizer for Lentz solitons, achieving significant power reduction through refined metric tensor adjustments and Van Den Broeck modifications.*
-
-### Current Tasks
-
-See `docs/warp/WARP-SOLITONS-TODO.ndjson` for comprehensive task tracking including:
-- Literature review of Lentz soliton formalism and Van Den Broeck spacetime metrics
-- Integration of warp-bubble-optimizer energy optimization algorithms
-- Plasma simulation development using established electromagnetic modeling
-- Integration with existing HTS coil optimization framework
-- Experimental design for proof-of-concept demonstrations
-- Interferometry requirements for spacetime distortion measurement
-
-### Future Development
-
-The warp soliton codebase is developed in `src/warp/` for plasma simulation code. Optimization algorithms are sourced from the separate [warp-bubble-optimizer](https://github.com/DawsonInstitute/warp-bubble-optimizer) repository (available as a workspace folder for cross-repository development). If this research generates significant code and datasets, it may be migrated to a dedicated `warp-solitons` repository while maintaining integration with the HTS coil infrastructure developed here.
-
-**Timeline**: September 10 – October 30, 2025 for initial research phase.
+Current tasks are tracked in `docs/warp/WARP-SOLITONS-TODO.ndjson`. The September–October 2025 timeline in older notes is a planning target, not a completed milestone.
 
 ## Usage Examples
 
@@ -458,7 +416,7 @@ The COMSOL plasma integration provides advanced plasma-electromagnetic coupling 
 - Professional-grade plasma physics modeling using COMSOL's Plasma Module
 - HTS field integration for toroidal magnetic confinement 
 - Soliton formation analysis with Lentz metric integration
-- Validation framework achieving <5% error vs analytical solutions
+- Validation tests comparing against analytical solutions (see the test suite for tolerances)
 - Batch execution capability without GUI requirements
 
 **Import Resolution**: The script uses comprehensive import fallback mechanisms to handle:
@@ -515,7 +473,7 @@ cd src/warp && python fenics_plasma.py
 The FEniCSx plasma integration provides equivalent open-source functionality with:
 - FEniCSx (DOLFINx) finite element plasma physics modeling
 - Same HTS field integration and soliton formation analysis as COMSOL version
-- Validation framework achieving <5% error vs analytical solutions
+- Validation tests comparing against analytical solutions (see the test suite for tolerances)
 - Automated mesh generation and adaptive refinement
 - No licensing requirements - fully open source
 
@@ -681,9 +639,9 @@ Contributions welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for develo
 
 ---
 
-**Research Status**: This framework provides validated simulation tools and optimization methods for HTS coil design. Reported performance metrics (field strength, ripple, stress) are model results (see the correction notice at the top) based on electromagnetic modeling and should be validated experimentally before deployment in critical applications.
+**Research Status**: This framework provides simulation tools and optimization methods for HTS coil design. Reported performance metrics (field strength, ripple, stress) are model results (see the correction notice at the top) based on electromagnetic modeling and should be validated experimentally before deployment in critical applications.
 
-**Uncertainty Notes**: All numerical results include quantified uncertainties. Manufacturing tolerances, material property variations, and model assumptions affect reported feasibility rates. See `docs/UQ-TODO.ndjson` for detailed uncertainty analysis.
+**Uncertainty Notes**: Not every result has an uncertainty estimate. Manufacturing tolerances, material property variations and model assumptions affect the feasibility rates. See `docs/UQ-TODO.ndjson` for which quantities have been analysed and which have not.
 
 ## Journal Manuscript
 
