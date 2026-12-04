@@ -438,7 +438,6 @@ git clone https://github.com/DawsonInstitute/warp-bubble-optimizer.git
 From **arcticoder** user:
 ```bash
 git clone https://github.com/arcticoder/unified-lqg.git
-git clone https://github.com/arcticoder/energy.git
 git clone https://github.com/arcticoder/enhanced-simulation-hardware-abstraction-framework.git
 git clone https://github.com/arcticoder/warp-field-coils.git
 ```
@@ -449,7 +448,6 @@ Code/asciimath/
 ├── hts-coils/                                    # DawsonInstitute
 ├── warp-bubble-optimizer/                        # DawsonInstitute
 ├── unified-lqg/                                  # arcticoder
-├── energy/                                       # arcticoder
 ├── enhanced-simulation-hardware-abstraction-framework/  # arcticoder
 └── warp-field-coils/                            # arcticoder
 ```
